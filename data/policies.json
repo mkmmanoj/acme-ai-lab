@@ -1,0 +1,33 @@
+
+[
+  {
+    "policy_id": "HR-001",
+    "title": "Annual Leave Policy",
+    "department": "HR",
+    "content": "Acme Technologies provides full-time employees with 20 days of paid annual leave per calendar year. Employees should submit leave requests through the HR portal at least five business days in advance. Managers must approve leave requests based on team availability and business needs. Unused annual leave can be carried forward up to a maximum of 5 days into the following calendar year. Employees must obtain manager approval before taking annual leave."
+  },
+  {
+    "policy_id": "IT-001",
+    "title": "IT Equipment Policy",
+    "department": "IT",
+    "content": "Acme Technologies provides eligible employees with a company laptop and necessary accessories for business use. Employees are responsible for protecting company equipment and must use strong passwords. Lost or stolen equipment must be reported to the IT department immediately. Employees must not install unauthorized software. Company equipment must be returned when employment ends."
+  },
+  {
+    "policy_id": "HR-002",
+    "title": "Remote Work Policy",
+    "department": "HR",
+    "content": "Acme Technologies allows eligible employees to work remotely up to three days per week, subject to manager approval. Employees working remotely must remain available during their agreed working hours and attend required meetings. Employees must protect confidential company information when working outside the office. Managers may modify remote work arrangements based on business requirements."
+  },
+  {
+    "policy_id": "HR-003",
+    "title": "Employee Relocation Policy",
+    "department": "HR",
+    "content": "Acme Technologies may provide relocation assistance to employees who are required to move to another city for an approved business assignment. Eligible expenses must be approved by HR before relocation. Reimbursable expenses may include reasonable moving costs and temporary accommodation. Relocation assistance is not guaranteed and depends on the employee's role, business needs, and written approval."
+  },
+  {
+    "policy_id": "FIN-001",
+    "title": "Travel and Expense Policy",
+    "department": "Finance",
+    "content": "Acme Technologies reimburses employees for reasonable business travel expenses that have been approved by their manager. Employees should book economy-class flights unless an exception is approved. Hotel expenses must comply with company travel guidelines. Expense claims must include receipts and be submitted through the expense management system within 30 days after completing the trip. Personal expenses are not reimbursable."
+  }
+]

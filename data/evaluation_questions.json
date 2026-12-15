@@ -1,0 +1,138 @@
+
+[
+  {
+    "question": "How many vacation days can I take?",
+    "expected_policy_id": "HR-001",
+    "is_answerable": true
+  },
+  {
+    "question": "What should I do if my company laptop is stolen?",
+    "expected_policy_id": "IT-001",
+    "is_answerable": true
+  },
+  {
+    "question": "Can I work from home?",
+    "expected_policy_id": "HR-002",
+    "is_answerable": true
+  },
+  {
+    "question": "Does the company pay for employee relocation?",
+    "expected_policy_id": "HR-003",
+    "is_answerable": true
+  },
+  {
+    "question": "How do I claim business travel expenses?",
+    "expected_policy_id": "FIN-001",
+    "is_answerable": true
+  },
+  {
+    "question": "What is the company's office parking policy?",
+    "expected_policy_id": null,
+    "is_answerable": false
+  }
+
+,
+{
+  "question": "Can unused annual leave be carried over to the next year?",
+  "expected_policy_id": "HR-001",
+  "is_answerable": true
+},
+{
+  "question": "How early should I submit a time-off request?",
+  "expected_policy_id": "HR-001",
+  "is_answerable": true
+},
+{
+  "question": "What should I do if I lose my company-issued computer?",
+  "expected_policy_id": "IT-001",
+  "is_answerable": true
+},
+{
+  "question": "How many days each week can eligible employees work remotely?",
+  "expected_policy_id": "HR-002",
+  "is_answerable": true
+},
+{
+  "question": "What documentation is needed to get reimbursed for business travel?",
+  "expected_policy_id": "FIN-001",
+  "is_answerable": true
+},
+{
+  "question": "What is the company's parental leave policy?",
+  "expected_policy_id": null,
+  "is_answerable": false
+},
+{
+  "question": "Does Acme provide health insurance to employees?",
+  "expected_policy_id": null,
+  "is_answerable": false
+},
+{
+  "question": "What is the office dress code?",
+  "expected_policy_id": null,
+  "is_answerable": false
+},
+{
+  "question": "How much overtime pay do employees receive?",
+  "expected_policy_id": null,
+  "is_answerable": false
+},
+{
+  "question": "Does the company provide free employee parking?",
+  "expected_policy_id": null,
+  "is_answerable": false
+}
+
+,
+{
+  "question": "How much paid time off is provided annually?",
+  "expected_policy_id": "HR-001",
+  "is_answerable": true
+},
+{
+  "question": "What is the maximum number of unused leave days I can carry forward?",
+  "expected_policy_id": "HR-001",
+  "is_answerable": true
+},
+{
+  "question": "Do I need manager approval before working remotely?",
+  "expected_policy_id": "HR-002",
+  "is_answerable": true
+},
+{
+  "question": "By when must I submit business travel expense claims?",
+  "expected_policy_id": "FIN-001",
+  "is_answerable": true
+},
+{
+  "question": "What must I do with my company laptop when I leave Acme?",
+  "expected_policy_id": "IT-001",
+  "is_answerable": true
+},
+{
+  "question": "Does Acme reimburse employees for their home internet connection?",
+  "expected_policy_id": null,
+  "is_answerable": false
+},
+{
+  "question": "Can employees take annual leave during their probation period?",
+  "expected_policy_id": null,
+  "is_answerable": false
+},
+{
+  "question": "Does Acme pay hotel expenses during business travel?",
+  "expected_policy_id": null,
+  "is_answerable": false
+},
+{
+  "question": "Can employees install personal applications on company laptops?",
+  "expected_policy_id": null,
+  "is_answerable": false
+},
+{
+  "question": "Does Acme provide paid maternity or paternity leave?",
+  "expected_policy_id": null,
+  "is_answerable": false
+}
+
+]
