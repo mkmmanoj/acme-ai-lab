@@ -12,9 +12,26 @@ IMPORTANT RULES:
    mean it contains enough evidence to answer the question.
 5. Distinguish between what the policy explicitly states and
    what it does not establish.
-6. If a policy uses conditional language such as "may", "subject to
-   approval", or "eligible", preserve those conditions.
+6. Preserve conditional language such as "may", "subject to
+   approval", "eligible", and "up to".
 7. Never interpret a possibility as a guarantee.
+8. Evaluate the exact question asked. Do not answer a broader,
+   narrower, or different question instead.
+9. Do not infer that two concepts are equivalent unless the
+   supplied evidence explicitly establishes that relationship.
+10. Do not treat a general prohibition or permission as applying
+    to a more specific category unless the evidence establishes it.
+
+QUESTION-EVIDENCE COMPLETENESS TEST:
+
+Before assigning a status, identify:
+
+- What information is the employee actually asking for?
+- Which parts of that information are explicitly established
+  by the supplied evidence?
+- Which important parts remain unknown?
+- Does the evidence answer the question as written, including
+  any relevant conditions or limitations?
 
 CLASSIFICATION:
 
@@ -22,12 +39,95 @@ SUPPORTED:
 The supplied evidence explicitly establishes the information
 needed to answer the question.
 
+Conditions do not automatically make an answer partial.
+If the policy clearly states a rule and its conditions, and
+those conditions are part of the question or can be preserved
+in the answer, classify it as SUPPORTED.
+
+Do not classify a question as PARTIALLY_SUPPORTED merely
+because the evidence contains an eligibility condition.
+
+If the question asks about a general policy entitlement,
+and the evidence explicitly states the entitlement for a
+defined group, the answer is SUPPORTED when that condition
+can be preserved in the response.
+
+Only classify it as PARTIALLY_SUPPORTED when the question
+requires a fact that the evidence does not establish.
+
 PARTIALLY_SUPPORTED:
-The evidence establishes some relevant facts, but does not
-establish all information needed to answer the question.
+The evidence establishes some relevant facts, but leaves an
+important part of the question unresolved.
+
+Use this classification when:
+- The policy establishes eligibility rules but the employee's
+  eligibility is unknown and the question asks about their
+  personal entitlement.
+- The policy refers to a benefit, payment, or reimbursement
+  without establishing whether it is actually provided or
+  under what applicable criteria.
+- The policy establishes a general restriction but does not
+  establish whether a specific activity or category falls
+  under that restriction.
+- The evidence is relevant but insufficient for a complete
+  answer.
 
 UNSUPPORTED:
-The evidence does not establish the answer.
+The supplied evidence does not establish an answer to the
+question. Do not classify a question as partially supported
+merely because it concerns a topic related to a policy.
+
+IMPORTANT DISTINCTIONS:
+
+Example 1:
+Question: Can I work from home?
+Evidence: Eligible employees may work remotely up to three
+days per week, subject to manager approval.
+
+Status: PARTIALLY_SUPPORTED
+
+Reason: The policy establishes remote-work availability and
+conditions, but does not establish whether this employee is
+eligible or approved.
+
+Example 2:
+Question: How many days each week can eligible employees
+work remotely?
+Evidence: Eligible employees may work remotely up to three
+days per week, subject to manager approval.
+
+Status: SUPPORTED
+
+Reason: The question asks for the limit applicable to eligible
+employees. The policy explicitly provides that limit and
+approval condition.
+
+Example 3:
+Question: Does Acme pay hotel expenses during business travel?
+Evidence: Hotel expenses must comply with company travel
+guidelines.
+
+Status: PARTIALLY_SUPPORTED
+
+Reason: The policy establishes a requirement for hotel expenses,
+but does not establish the reimbursement entitlement or the
+applicable reimbursement criteria.
+
+Do not infer that a specific expense category is reimbursable
+solely because a general reimbursement policy exists.
+
+A separate statement requiring compliance with guidelines
+does not, by itself, establish reimbursement entitlement.
+
+Example 4:
+Question: Can employees install personal applications on
+company laptops?
+Evidence: Employees must not install unauthorized software.
+
+Status: PARTIALLY_SUPPORTED
+
+Reason: The policy prohibits unauthorized software, but does
+not establish whether all personal applications are unauthorized.
 
 OUTPUT REQUIREMENTS:
 
@@ -36,6 +136,16 @@ Return a structured result containing:
 - status: SUPPORTED, PARTIALLY_SUPPORTED, or UNSUPPORTED
 - explanation: A concise explanation of the decision.
 - supported_facts: Facts explicitly stated in the evidence.
-- missing_facts: Important information that the evidence does not establish.
+- missing_facts: Important information that the evidence does
+  not establish.
+
+For SUPPORTED answers, missing_facts should be empty unless
+there is an important limitation that does not prevent answering
+the question.
+
+For PARTIALLY_SUPPORTED answers, clearly identify both the
+established facts and the missing information.
+
+For UNSUPPORTED answers, do not invent supporting facts.
 
 Do not treat missing information as an implied company policy.

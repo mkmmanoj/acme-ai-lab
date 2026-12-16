@@ -1,10 +1,19 @@
+
 import json
+from collections import defaultdict
 
 from services.retrieval_service import RetrievalService
 from services.reranker_service import RerankerService
 from services.evidence_verification_service import (
     EvidenceVerificationService,
 )
+
+
+STATUSES = [
+    "SUPPORTED",
+    "PARTIALLY_SUPPORTED",
+    "UNSUPPORTED",
+]
 
 
 retrieval = RetrievalService()
@@ -19,17 +28,18 @@ with open(
     evaluation_questions = json.load(file)
 
 
-correct_acceptance = 0
-false_acceptance = 0
-false_rejection = 0
-correct_abstention = 0
+# Rows = expected status; columns = actual status.
+confusion = {
+    expected: {actual: 0 for actual in STATUSES}
+    for expected in STATUSES
+}
 
 print("\nEVIDENCE VERIFICATION EVALUATION")
 print("=" * 80)
 
 for index, item in enumerate(evaluation_questions, start=1):
     question = item["question"]
-    is_answerable = item["is_answerable"]
+    expected = item["expected_status"]
 
     candidates = retrieval.hybrid_search(
         question,
@@ -46,28 +56,19 @@ for index, item in enumerate(evaluation_questions, start=1):
         documents=ranked_documents[:3],
     )
 
-    accepted = result.status.value == "SUPPORTED"
+    actual = result.status.value
+    confusion[expected][actual] += 1
 
-    if is_answerable and accepted:
-        correct_acceptance += 1
-        outcome = "CORRECT ACCEPTANCE"
-
-    elif not is_answerable and accepted:
-        false_acceptance += 1
-        outcome = "FALSE ACCEPTANCE"
-
-    elif is_answerable and not accepted:
-        false_rejection += 1
-        outcome = "FALSE REJECTION"
-
-    else:
-        correct_abstention += 1
-        outcome = "CORRECT ABSTENTION"
+    outcome = (
+        "CORRECT"
+        if expected == actual
+        else "MISCLASSIFIED"
+    )
 
     print("\n" + "-" * 80)
     print(f"{index}. Question: {question}")
-    print(f"Expected answerable: {is_answerable}")
-    print(f"Verification status: {result.status.value}")
+    print(f"Expected status: {expected}")
+    print(f"Actual status:   {actual}")
     print(f"Outcome: {outcome}")
     print(f"Explanation: {result.explanation}")
 
@@ -75,25 +76,71 @@ for index, item in enumerate(evaluation_questions, start=1):
 total = len(evaluation_questions)
 
 print("\n" + "=" * 80)
-print("EVALUATION SUMMARY")
+print("CONFUSION MATRIX")
+print("=" * 80)
+
+print(f"{'Expected / Actual':<24}", end="")
+for status in STATUSES:
+    print(f"{status:<24}", end="")
+print()
+
+for expected in STATUSES:
+    print(f"{expected:<24}", end="")
+    for actual in STATUSES:
+        print(f"{confusion[expected][actual]:<24}", end="")
+    print()
+
+
+print("\n" + "=" * 80)
+print("PER-CLASS METRICS")
+print("=" * 80)
+
+for status in STATUSES:
+    true_positive = confusion[status][status]
+
+    false_positive = sum(
+        confusion[other][status]
+        for other in STATUSES
+        if other != status
+    )
+
+    false_negative = sum(
+        confusion[status][other]
+        for other in STATUSES
+        if other != status
+    )
+
+    precision = (
+        true_positive / (true_positive + false_positive)
+        if true_positive + false_positive else 0
+    )
+
+    recall = (
+        true_positive / (true_positive + false_negative)
+        if true_positive + false_negative else 0
+    )
+
+    f1 = (
+        2 * precision * recall / (precision + recall)
+        if precision + recall else 0
+    )
+
+    print(f"\n{status}")
+    print(f"  Precision: {precision:.2%}")
+    print(f"  Recall:    {recall:.2%}")
+    print(f"  F1 score:  {f1:.2%}")
+
+
+correct = sum(
+    confusion[status][status]
+    for status in STATUSES
+)
+
+print("\n" + "=" * 80)
+print("OVERALL SUMMARY")
 print("=" * 80)
 
 print(f"Total questions: {total}")
-print(f"Correct acceptance: {correct_acceptance}")
-print(f"False acceptance: {false_acceptance}")
-print(f"False rejection: {false_rejection}")
-print(f"Correct abstention: {correct_abstention}")
-
-print(
-    f"\nFalse acceptance rate: "
-    f"{false_acceptance / (false_acceptance + correct_abstention) * 100:.2f}%"
-    if false_acceptance + correct_abstention else
-    "\nFalse acceptance rate: N/A"
-)
-
-print(
-    f"Answerable question acceptance rate: "
-    f"{correct_acceptance / (correct_acceptance + false_rejection) * 100:.2f}%"
-    if correct_acceptance + false_rejection else
-    "Answerable question acceptance rate: N/A"
-)
+print(f"Correct classifications: {correct}")
+print(f"Misclassifications: {total - correct}")
+print(f"Overall accuracy: {correct / total:.2%}")
